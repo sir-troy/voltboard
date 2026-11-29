@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://voltboard.useful-indeed.com/sitemap.xml

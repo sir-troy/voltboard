@@ -1182,8 +1182,60 @@ syncControls();applyLook();renderNav();renderSub();
   <h2>How it works</h2>
   <p style="margin-bottom:14px">Voltboard is a soundboard that runs in your browser. Tap pads to play built-in sounds like air horns, drums, lasers and the sad trombone, all synthesized live. Upload your own audio files, record clips from your microphone, adjust volume, pitch, reverb and echo, and arrange your own boards.</p>
   <ol><li>Tap any pad, or use the keyboard shortcuts, to play a sound.</li><li>Drop audio files onto the page, or press Upload, to add your own pads.</li><li>Press Record to capture a clip from your microphone.</li><li>Use Volume, Pitch, Reverb, Echo, Loop and Solo to shape the sound.</li></ol>
-  <h2>Questions</h2>
-  <details><summary>Are my uploads and recordings uploaded anywhere?</summary><p>No. They are saved on this device only, in your browser.</p></details><details><summary>Why can’t I record?</summary><p>Allow microphone access when your browser asks. If you blocked it, use the lock icon in the address bar to allow it.</p></details><details><summary>Can I use it on my phone?</summary><p>Yes. Pads work with touch; some browsers limit recording on phones.</p></details>
+  <!--more--><div class="ui-more"><style>.ui-more p{margin:0 0 12px}.ui-more ul{margin:0 0 24px;padding-left:22px;display:grid;gap:6px}.ui-more ol{margin:0 0 24px}.ui-more h2{margin-top:6px}</style><style>
+.vz{margin:6px 0 30px;display:grid;gap:12px}
+.vz-cards{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.vz-card{border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:14px 12px;text-align:center;background:rgba(127,127,127,.06)}
+.vz-card b{display:block;font-size:14px;margin-top:8px}
+.vz-card small{display:block;opacity:.75;font-size:12.5px;line-height:1.4;margin-top:2px}
+.vz-cap{font-size:13px;opacity:.7;margin:-18px 0 28px!important}
+.vz-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.vz-chip{border:1px solid rgba(127,127,127,.45);border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px;position:relative}
+.vz-arrow{opacity:.5}
+.vz-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;opacity:.85}
+.vz-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (prefers-reduced-motion:reduce){.vz *{animation:none!important}}
+</style><h2>What you can do with it</h2><style>@keyframes vzRun{0%{left:0%}100%{left:100%}}
+.vz-chain{position:relative;padding:8px 0}
+.vz-chain .dot{position:absolute;top:-2px;width:10px;height:10px;border-radius:50%;background:#ffd400;box-shadow:0 0 10px #ffd400;animation:vzRun 3s linear infinite}
+@keyframes vzPad{0%,100%{transform:scale(1);filter:brightness(1)}8%{transform:scale(.92);filter:brightness(1.25)}20%{transform:scale(1)}}
+.vz-pads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px}
+.vz-pads span{aspect-ratio:1;border-radius:12px;animation:vzPad 4s infinite;display:flex;align-items:flex-end;padding:6px;font-size:11px;font-weight:700;color:#fff}
+</style><div class="vz vz-pads"><span style="background:#d6264f;animation-delay:0.0s">Air horn</span><span style="background:#2a6fdb;animation-delay:3.5s">Kick</span><span style="background:#7b3fe0;animation-delay:3.0s">Laser</span><span style="background:#8f5a00;animation-delay:2.5s">Applause</span><span style="background:#0b6b55;animation-delay:2.0s">Snare</span><span style="background:#a8400f;animation-delay:1.5s">Drum roll</span><span style="background:#135d8a;animation-delay:1.0s">Trombone</span><span style="background:#5b5b6e;animation-delay:0.5s">Your clip</span></div><p class="vz-cap">Built-in pads sit next to your own uploads and recordings.</p>
+<p>Voltboard is a full soundboard that needs no install and no account. The built-in sounds are not audio files: they are synthesized live in your browser, so they load instantly and can be pitched up or down without sounding stretched. You can mix those with your own sounds — uploaded files or clips you record from your microphone — and organize everything into boards for different uses.</p>
+<ul>
+<li><b>Streaming and online calls:</b> play a quick air horn, applause or drum roll to react live. Route the browser's audio to your stream or call app to share it.</li>
+<li><b>Classrooms and trainings:</b> a correct-answer chime, a buzzer for wrong answers, a countdown or a drum roll makes quizzes and games more fun.</li>
+<li><b>Parties and events:</b> keep a board ready for announcements, raffles and games on a laptop connected to speakers.</li>
+<li><b>Podcasts and practice:</b> build a board of intros, transitions and stingers to rehearse timing before you record.</li>
+<li><b>Music fun:</b> the drum and synth pads, plus loop, pitch and echo, are enough to jam out simple beats.</li>
+</ul>
+
+<h2>Shaping the sound</h2><div class="vz"><div class="vz-chain"><div class="vz-flow"><span class="vz-chip">Pad</span><span class="vz-arrow">→</span><span class="vz-chip">Volume</span><span class="vz-arrow">→</span><span class="vz-chip">Pitch</span><span class="vz-arrow">→</span><span class="vz-chip">Reverb</span><span class="vz-arrow">→</span><span class="vz-chip">Echo</span><span class="vz-arrow">→</span><span class="vz-chip">Speakers</span></div></div></div><p class="vz-cap">Every pad runs through its own chain of effects before it reaches your speakers.</p>
+<p>Each pad can be adjusted on its own. Right-click a pad to open its editor:</p>
+<ul>
+<li><b>Volume</b> sets how loud the pad is compared with the others, so a quiet clip and a loud air horn can sit on the same board.</li>
+<li><b>Pitch</b> moves the sound up or down. Higher pitch sounds smaller and faster; lower pitch sounds bigger and slower.</li>
+<li><b>Reverb</b> adds the sound of a room or hall, which makes dry recordings feel more natural.</li>
+<li><b>Echo</b> repeats the sound with a delay — great for dramatic announcements.</li>
+<li><b>Loop</b> keeps a pad playing until you stop it, useful for background beds.</li>
+<li><b>Solo</b> stops everything else when the pad plays, so sounds don't pile up.</li>
+</ul>
+
+<h2>Tips for your own sounds</h2>
+<ul>
+<li>Common formats such as MP3, WAV, OGG, M4A and WebM work in most browsers.</li>
+<li>Short clips work best. Trim silence at the start so the sound plays the moment you press the pad.</li>
+<li>When recording, hold the mic about a hand's width away and record in a quiet room. Do a test clip first.</li>
+<li>Name your pads clearly — at a live event you won't have time to guess which pad is which.</li>
+<li>Only use sounds you have the right to use, especially if you stream or publish recordings.</li>
+</ul>
+
+<h2>Using it on a stream or call</h2>
+<p>Browsers play sound through your computer's normal audio output. To let viewers or call participants hear Voltboard, add your desktop or browser audio as a source in your streaming software, or turn on the "share computer sound" option when you share your screen in a meeting app. Do a short test first and set Voltboard's volume a little lower than your voice, so sound effects don't drown out what you're saying. If you use headphones, you'll hear the sounds without them echoing back into your microphone.</p>
+<h2>Keyboard play</h2>
+<p>Each pad has a keyboard key, so you can trigger sounds without looking at the screen. Keep your hands on the keys during a stream or game, and use the on-screen pads when you are on a phone or tablet.</p></div><!--/more--><h2>Questions</h2>
+  <details><summary>Are my uploads and recordings uploaded anywhere?</summary><p>No. They are saved on this device only, in your browser.</p></details><details><summary>Why can’t I record?</summary><p>Allow microphone access when your browser asks. If you blocked it, use the lock icon in the address bar to allow it.</p></details><details><summary>Can I use it on my phone?</summary><p>Yes. Pads work with touch; some browsers limit recording on phones.</p></details><!--morefaq--><details><summary>Do the built-in sounds need internet?</summary><p>No. They are synthesized in your browser, so they work as soon as the page has loaded.</p></details><details><summary>Can I export a sound?</summary><p>Yes. Open a pad&#x27;s editor and use Export to download it as an audio file.</p></details><details><summary>Will my boards still be there tomorrow?</summary><p>Yes. Boards, uploads and recordings are saved in this browser on this device. Clearing browser data removes them.</p></details><details><summary>Can people on my call hear the sounds?</summary><p>Only if your call or streaming app shares your computer&#x27;s audio. Many apps have a &#x27;share sound&#x27; or &#x27;computer audio&#x27; option.</p></details><details><summary>Why is there a small delay on my phone?</summary><p>Some phones add a little audio delay, especially with Bluetooth speakers or earbuds. Wired audio or the phone&#x27;s own speaker is usually faster.</p></details><!--/morefaq-->
   <p class="ui-note">Only upload sounds you have the right to use.</p>
 </section>
 <footer class="ui-foot">

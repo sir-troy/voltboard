@@ -159,7 +159,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 .pad.playing{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset,0 0 34px color-mix(in srgb,var(--c) 55%,transparent),0 14px 34px rgba(0,0,0,.5)}
 .pad.playing::before{opacity:.28}
 .pad.hit{animation:hit .38s cubic-bezier(.2,.8,.2,1)}
-@keyframes hit{0%{transform:scale(.93);background:color-mix(in srgb,var(--c) 45%,#0b0720);box-shadow:0 0 60px var(--c)}100%{transform:scale(1)}}
+@keyframes hit{0%{transform:scale(.95)}100%{transform:scale(1)}}
+.pad.hit::before{animation:hitglow .38s ease-out}
+@keyframes hitglow{0%{opacity:.6}100%{opacity:0}}
+.pad.playing.hit::before{animation:none}
 .pad .top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
 .key:empty{visibility:hidden}
 .key{font-family:var(--mono);font-size:11px;font-weight:700;min-width:24px;height:22px;padding:0 6px;display:grid;place-items:center;border-radius:6px;
@@ -831,12 +834,7 @@ function renderAll(){if(view.kind==="board"&&!curBoard())view={kind:"lib",cat:"a
 let beat=0;const parts=[];
 function trigger(p,e){
   play(p);const el=p.el;if(!el||!el.isConnected)return;beat=Math.min(1.2,beat+.7);
-  el.classList.remove("hit");void el.offsetWidth;el.classList.add("hit");
-  const r=el.getBoundingClientRect();const x=e&&e.clientX!=null?e.clientX:r.left+r.width/2,y=e&&e.clientY!=null?e.clientY:r.top+r.height/2;
-  const rp=document.createElement("span");rp.className="ripple";rp.style.left=(x-r.left)+"px";rp.style.top=(y-r.top)+"px";el.appendChild(rp);setTimeout(()=>rp.remove(),650);
-  if(!S.particles||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=padColor(p);
-  for(let i=0;i<22;i++){const a=Math.random()*Math.PI*2,s=2+Math.random()*6;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1.5,life:1,c,r:1+Math.random()*2.5})}
-  if(parts.length>500)parts.splice(0,parts.length-500);
+  el.classList.remove("hit");requestAnimationFrame(()=>el.classList.add("hit"));
 }
 addEventListener("keydown",e=>{
   if(modalOpen){if(e.key==="Escape")closeModal();return}
@@ -857,16 +855,16 @@ function frame(){
   requestAnimationFrame(frame);tt+=1/60;
   let lvl=0,active=false;
   if(analyser){analyser.getByteFrequencyData(freq);analyser.getByteTimeDomainData(timeD);let s=0;for(let i=0;i<256;i++)s+=freq[i];lvl=s/256/255;active=lvl>.01}
-  beat*=.9;root.style.setProperty("--lvl",Math.min(1,lvl*2.4+beat*.45).toFixed(3));
+  beat*=.9;{const L=Math.min(1,lvl*2.4+beat*.45);if(Math.abs(L-(frame.l||0))>.03){frame.l=L;root.style.setProperty("--lvl",L.toFixed(2))}}
   const W=viz.width,H=viz.height,mid=H/2;vx.clearRect(0,0,W,H);
   const g=vx.createLinearGradient(0,0,W,0);g.addColorStop(0,TH.a1);g.addColorStop(.5,TH.a2);g.addColorStop(1,TH.a1);
-  const N=48,bw=W/(N*2);vx.fillStyle=g;vx.shadowColor=TH.a2;vx.shadowBlur=14*DPR;
+  const N=48,bw=W/(N*2);vx.fillStyle=g;vx.shadowBlur=0;
   for(let i=0;i<N;i++){
     let v;if(active){const idx=Math.floor(Math.pow(i/N,1.7)*500)+1;v=freq[idx]/255}else v=.05+.04*Math.sin(tt*2+i*.35);
     const h=Math.max(2*DPR,v*(H*.46));vx.globalAlpha=.35+.65*v;
     vx.fillRect(W/2-(i+1)*bw+bw*.18,mid-h,bw*.64,h*2);vx.fillRect(W/2+i*bw+bw*.18,mid-h,bw*.64,h*2);
   }
-  vx.globalAlpha=1;vx.shadowColor="#fff";vx.shadowBlur=10*DPR;vx.strokeStyle="rgba(255,255,255,.85)";vx.lineWidth=1.5*DPR;vx.beginPath();
+  vx.globalAlpha=1;vx.shadowBlur=0;vx.strokeStyle="rgba(255,255,255,.85)";vx.lineWidth=1.5*DPR;vx.beginPath();
   if(active){for(let i=0;i<W;i+=2*DPR){const j=Math.floor(i/W*timeD.length);const y=mid+(timeD[j]-128)/128*H*.42;i?vx.lineTo(i,y):vx.moveTo(i,y)}}
   else{for(let i=0;i<W;i+=2*DPR){const y=mid+Math.sin(i/W*Math.PI*6+tt*2)*3*DPR*Math.sin(i/W*Math.PI);i?vx.lineTo(i,y):vx.moveTo(i,y)}}
   vx.stroke();vx.shadowBlur=0;
